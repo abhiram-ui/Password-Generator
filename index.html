@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Password Generator</title>
+    <meta name="description" content="A beautiful and secure password generator.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="glass-card">
+            <header>
+                <h1>Pass<span class="highlight">Gen</span></h1>
+                <p>Generate secure, robust passwords instantly</p>
+            </header>
+
+            <div class="password-display-container">
+                <div class="password-display" id="passwordDisplay">P@$$w0rd!</div>
+                <button id="copyBtn" class="copy-btn" title="Copy to clipboard">
+                    <i data-lucide="copy"></i>
+                </button>
+            </div>
+            
+            <div class="strength-meter-container">
+                <div class="strength-meter" id="strengthMeter"></div>
+            </div>
+            <p class="strength-text" id="strengthText">Medium</p>
+
+            <div class="controls">
+                <div class="length-control">
+                    <div class="length-header">
+                        <label for="lengthSlider">Password Length</label>
+                        <span id="lengthValue" class="length-value">16</span>
+                    </div>
+                    <input type="range" id="lengthSlider" min="4" max="64" value="16">
+                </div>
+
+                <div class="options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="checkmark"></span>
+                        Include Uppercase Letters (A-Z)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="checkmark"></span>
+                        Include Lowercase Letters (a-z)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="checkmark"></span>
+                        Include Numbers (0-9)
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="checkmark"></span>
+                        Include Symbols (&-#)
+                    </label>
+                </div>
+            </div>
+
+            <button id="generateBtn" class="generate-btn">
+                Generate Password
+                <i data-lucide="zap"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <i data-lucide="check-circle"></i>
+        <span>Password copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
